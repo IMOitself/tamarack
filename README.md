@@ -27,6 +27,12 @@ this is only for building all in the terminal. tho it'll take 600mb of ur space.
 <details>
 <summary>windows</summary>
 
+**clone this repo**
+```
+git clone https://github.com/IMOitself/unnamed-project.git
+cd unnamed-project
+```
+
 **(do this once)**
 ```
 curl.exe -L -o jdk-21.0.12+8.zip https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12%2B8/OpenJDK21U-jdk_x64_windows_hotspot_21.0.12_8.zip
@@ -60,73 +66,41 @@ $env:ANDROID_HOME="$PWD\temp_build\android-sdk"
 </details>
 
 <details>
-<summary>Linux</summary>
+<summary>linux</summary>
 
-### For Linux, use distribution specific package managers (e.g. pacman, apt).
-**NOTE: This guide expects bash.**  
-**NOTE: Some distributions provide the android sdk via package managers (e.g. Ubuntu).  
-If you already have the android sdk [check here](#building).**
+**clone this repo**
+```
+git clone https://github.com/IMOitself/unnamed-project.git
+cd unnamed-project
+```
 
-1. Install required packages (**Ubuntu or Debian based example**).
-```bash
-sudo apt update 
+**(do this once)**
+```
+sudo apt update
 sudo apt install curl unzip openjdk-21-jdk
-```
-
-2. Download the commandline tools (**NOTE: [Check](https://developer.android.com/studio) for the latest version**).
-```bash
 curl -L -o /tmp/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip
-```
 
-3. Create directories and extract the tools.
-```bash
 mkdir -p ~/Android/Sdk/cmdline-tools/latest
 unzip -o /tmp/cmdline-tools.zip -d /tmp
-
 mv /tmp/cmdline-tools/* ~/Android/Sdk/cmdline-tools/latest
-
 rm -rf /tmp/cmdline-tools.zip /tmp/cmdline-tools
-```
 
-4. Setup environment (**NOTE: You'll have to run these every time you (re)run a shell or reboot**).
-```bash
 export ANDROID_HOME="$HOME/Android/Sdk"
 export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
-```
-
-* Setup environment (**Permanent**).
-
-1. Open `.bashrc` (You may use any text editor you like).
-```bash
-vi ~/.bashrc
-```
-
-2. Enter these lines at the bottom of the file.
-```bash
-export ANDROID_HOME="$HOME/Android/Sdk"
-export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
-```
-
-* **Before building accept licenses.**
-```bash
 yes | sdkmanager --licenses
+sdkmanager "platform-tools" "platforms;android-37.0"
 ```
 
-### Building
-
-1. Clone the repository and move into it (You may use shallow clones).
-```bash
-git clone https://github.com/IMOitself/tamarack.git Tamarack
-cd Tamarack
+**add to `~/.bashrc`()**
+- open `~/.bashrc`
+```
+export ANDROID_HOME="$HOME/Android/Sdk"
+export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
 ```
 
-2. Make gradlew executable.
-```bash
+**build**
+```
 chmod +x ./gradlew
-```
-
-3. Build the app (**NOTE: If the build fails with missing sdk components use `sdkmanager` to install them**)
-```bash
 ./gradlew assembleDebug
 ```
 
